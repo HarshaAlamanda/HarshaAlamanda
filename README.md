@@ -5,7 +5,7 @@ AI and full-stack developer. Final-year B.E. in Computer Science (AI specializat
 I build AI-powered and full-stack applications — medical fraud and health-risk screening, a conversational scheduling agent, infrastructure-as-code — with a focus on taking models and prototypes to working, deployable systems: reliable APIs, deterministic business logic, and reproducible infrastructure.
 
 - Email: aharsha1587@gmail.com
-- LinkedIn: https://www.linkedin.com/in/harsha-vardhana-a/
+- LinkedIn: https://www.linkedin.com/in/harsha-vardhan-a-3a6390297
 
 ## Projects
 
