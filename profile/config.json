@@ -1,0 +1,69 @@
+{
+  "username": "HarshaAlamanda",
+  "shortName": "HARSHA",
+  "name": "Harsha Vardhan Alamanda",
+  "role": "AI and full-stack developer",
+  "about": [
+    ["now", "Open to AI/ML, backend and cloud infrastructure roles"],
+    ["Oct 2026", "Built a voice agent that checks availability before booking"],
+    ["Oct 2026", "Automated static site deployment to AWS S3 with Terraform"],
+    ["Jun 2026", "Built MedGuard-X to flag suspicious medical records"],
+    ["Dec 2024", "Built a flight booking app with interactive seat selection"],
+    ["education", "Final-year B.E. student in Computer Science (AI) at Sathyabama"]
+  ],
+  "stack": [
+    ["Python", "Python"],
+    ["FastAPI", "Fastapi"],
+    ["Gemini", "Googlegemini"],
+    ["scikit-learn", "Scikitlearn"],
+    ["OpenCV", "Opencv"],
+    ["pandas", "Pandas"],
+    ["SQLite", "Sqlite"],
+    ["Postman", "Postman"],
+    ["JavaScript", "Javascript"],
+    ["React", "React"],
+    ["Vite", "Vite"],
+    ["Node.js", "Nodedotjs"],
+    ["Express", "Express"],
+    ["Terraform", "Terraform"],
+    ["Jenkins", "Jenkins"],
+    ["Git", "Git"]
+  ],
+  "projects": [
+    {
+      "name": "MedGuard-X",
+      "repo": "MedGuard-X",
+      "description": "Scans medical documents with OCR and flags possible fraud and health risks.",
+      "language": "JavaScript",
+      "tags": ["XGBoost", "FastAPI", "React"]
+    },
+    {
+      "name": "AI Voice Agent",
+      "repo": "ai_voice_agent",
+      "description": "Uses Gemini to talk to callers and Python to validate and book appointments.",
+      "language": "Python",
+      "tags": ["Gemini", "FastAPI", "SQLite"]
+    },
+    {
+      "name": "Aurora Airways",
+      "repo": "aurora-airways-booking",
+      "description": "Simulates a flight booking, from route search to seat selection for a group.",
+      "language": "JavaScript",
+      "tags": ["Node.js", "Express"]
+    },
+    {
+      "name": "Terraform S3 Hosting",
+      "repo": "terraform-s3-static-hosting",
+      "description": "Provisions an S3 bucket with Terraform and deploys a static site through Jenkins.",
+      "language": "HCL",
+      "tags": ["AWS S3", "Terraform", "Jenkins"]
+    }
+  ],
+  "links": [
+    ["Instagram", "https://www.instagram.com/alamanda095/"],
+    ["GitHub", "https://github.com/HarshaAlamanda"],
+    ["LinkedIn", "https://www.linkedin.com/in/harsha-vardhan-a-3a6390297"],
+    ["Email", "mailto:aharsha1587@gmail.com"]
+  ],
+  "school": "Sathyabama Institute of Science and Technology"
+}

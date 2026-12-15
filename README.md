@@ -1,31 +1,68 @@
-# Harsha Vardhan Alamanda
+<!-- Edit profile/config.json, then regenerate with npm run build. -->
 
-AI and full-stack developer. Final-year B.E. in Computer Science (AI specialization) at Sathyabama Institute of Science and Technology.
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="Harsha Vardhan Alamanda | AI and full-stack developer"></picture>
+</p>
 
-I build AI-powered and full-stack applications — medical fraud and health-risk screening, a conversational scheduling agent, infrastructure-as-code — with a focus on taking models and prototypes to working, deployable systems: reliable APIs, deterministic business logic, and reproducible infrastructure.
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Open to AI/ML, backend and cloud infrastructure roles (now). Built a voice agent that checks availability before booking (Oct 2026). Automated static site deployment to AWS S3 with Terraform (Oct 2026). Built MedGuard-X to flag suspicious medical records (Jun 2026). Built a flight booking app with interactive seat selection (Dec 2024). Final-year B.E. student in Computer Science (AI) at Sathyabama (education)"></picture>
+</p>
 
-- Email: aharsha1587@gmail.com
-- LinkedIn: https://www.linkedin.com/in/harsha-vardhan-a-3a6390297
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" width="100%" alt="Tech stack | Python, FastAPI, Gemini, scikit-learn, OpenCV, pandas, SQLite, Postman, JavaScript, React, Vite, Node.js, Express, Terraform, Jenkins, Git"></picture>
+</p>
 
-## Projects
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub activity over the past year, stars and public repositories"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Language distribution by bytes of code in public source repositories"></picture>
+</p>
 
-| Project | What it does | Stack |
-|---------|--------------|-------|
-| [MedGuard-X](https://github.com/HarshaAlamanda/MedGuard-X) | Health-risk and medical-fraud screening with document OCR, behind an authenticated dashboard | XGBoost, OpenCV, Tesseract OCR, FastAPI, React |
-| [AI Voice Agent](https://github.com/HarshaAlamanda/ai_voice_agent) | Conversational receptionist that books appointments, with business logic kept in deterministic code | Gemini, FastAPI, SQLite, Python |
-| [Aurora Airways](https://github.com/HarshaAlamanda/aurora-airways-booking) | Full-stack flight booking site with search, seat selection, and booking management | Node.js, Express, Vanilla JS |
-| [Terraform S3 Hosting](https://github.com/HarshaAlamanda/terraform-s3-static-hosting) | Infrastructure-as-code that provisions and deploys a static site on AWS S3 | Terraform, AWS S3, HCL, Jenkins |
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Year of contributions with current and longest daily streaks"></picture>
+</p>
 
-## Skills
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="Featured projects"></picture>
+</p>
 
-```
-Languages        Python, JavaScript, HCL, SQL, HTML/CSS
-AI / ML          XGBoost, scikit-learn, OpenCV, Tesseract OCR, Gemini API
-Backend          FastAPI, Express.js, Node.js, REST API design
-Frontend         React, Vite, Vanilla JS
-Cloud / DevOps   AWS (S3, IAM), Terraform, Jenkins, Vercel, Render
-Data             SQLite, pandas, joblib, pdfplumber
-Tools            Git, Postman, npm, pip
-```
+<p align="center">
+  <a href="https://github.com/HarshaAlamanda/MedGuard-X"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img src="profile/cards/project-1-light.svg" width="49%" alt="MedGuard-X | Scans medical documents with OCR and flags possible fraud and health risks. JavaScript, XGBoost, FastAPI, React"></picture></a>
+  <a href="https://github.com/HarshaAlamanda/ai_voice_agent"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><img src="profile/cards/project-2-light.svg" width="49%" alt="AI Voice Agent | Uses Gemini to talk to callers and Python to validate and book appointments. Python, Gemini, FastAPI, SQLite"></picture></a>
+</p>
 
-Open to AI/ML engineering, backend, and cloud infrastructure roles.
+<p align="center">
+  <a href="https://github.com/HarshaAlamanda/aurora-airways-booking"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img src="profile/cards/project-3-light.svg" width="49%" alt="Aurora Airways | Simulates a flight booking, from route search to seat selection for a group. JavaScript, Node.js, Express"></picture></a>
+  <a href="https://github.com/HarshaAlamanda/terraform-s3-static-hosting"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><img src="profile/cards/project-4-light.svg" width="49%" alt="Terraform S3 Hosting | Provisions an S3 bucket with Terraform and deploys a static site through Jenkins. HCL, AWS S3, Terraform, Jenkins"></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://www.instagram.com/alamanda095/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-instagram-dark.svg"><img src="profile/cards/link-instagram-light.svg" width="23%" alt="Instagram | https://www.instagram.com/alamanda095/"></picture></a>
+  <a href="https://github.com/HarshaAlamanda"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-github-dark.svg"><img src="profile/cards/link-github-light.svg" width="23%" alt="GitHub | https://github.com/HarshaAlamanda"></picture></a>
+  <a href="https://www.linkedin.com/in/harsha-vardhan-a-3a6390297"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-linkedin-dark.svg"><img src="profile/cards/link-linkedin-light.svg" width="23%" alt="LinkedIn | https://www.linkedin.com/in/harsha-vardhan-a-3a6390297"></picture></a>
+  <a href="mailto:aharsha1587@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-email-dark.svg"><img src="profile/cards/link-email-light.svg" width="23%" alt="Email | aharsha1587@gmail.com"></picture></a>
+</p>
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><img src="profile/cards/footer-light.svg" width="100%" alt="git push origin main | Everything up-to-date"></picture>
+</p>
+
+<details>
+<summary>Read the profile as text</summary>
+
+**Harsha Vardhan Alamanda** · AI and full-stack developer
+
+Final-year B.E. student in Computer Science (AI) at Sathyabama Institute of Science and Technology. Open to AI/ML, backend and cloud infrastructure roles.
+
+- [MedGuard-X](https://github.com/HarshaAlamanda/MedGuard-X) Scans medical documents with OCR and flags possible fraud and health risks.
+
+- [AI Voice Agent](https://github.com/HarshaAlamanda/ai_voice_agent) Uses Gemini to talk to callers and Python to validate and book appointments.
+
+- [Aurora Airways](https://github.com/HarshaAlamanda/aurora-airways-booking) Simulates a flight booking, from route search to seat selection for a group.
+
+- [Terraform S3 Hosting](https://github.com/HarshaAlamanda/terraform-s3-static-hosting) Provisions an S3 bucket with Terraform and deploys a static site through Jenkins.
+
+**Tech stack** · Python, FastAPI, Gemini, scikit-learn, OpenCV, pandas, SQLite, Postman, JavaScript, React, Vite, Node.js, Express, Terraform, Jenkins, Git
+
+[Instagram](https://www.instagram.com/alamanda095/) · [GitHub](https://github.com/HarshaAlamanda) · [LinkedIn](https://www.linkedin.com/in/harsha-vardhan-a-3a6390297) · [aharsha1587@gmail.com](mailto:aharsha1587@gmail.com)
+
+</details>
