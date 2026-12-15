@@ -45,11 +45,11 @@
       "tags": ["Gemini", "FastAPI", "SQLite"]
     },
     {
-      "name": "Aurora Airways",
-      "repo": "aurora-airways-booking",
-      "description": "Simulates a flight booking, from route search to seat selection for a group.",
-      "language": "JavaScript",
-      "tags": ["Node.js", "Express"]
+      "name": "OAuth Setup Guides",
+      "repo": "oauth-setup-guides",
+      "description": "Walks developers through OAuth app setup and approval across 17 providers.",
+      "language": "TypeScript",
+      "tags": ["Next.js", "FastAPI", "Gemini"]
     },
     {
       "name": "Terraform S3 Hosting",

@@ -96,13 +96,9 @@ for (const [theme, p] of Object.entries(themes)) {
   }
   const pixels = portrait
     .map((row, y) =>
-      anim(
-        [...row]
-          .map((v, x) => box(Math.floor(46 + 9.2 * x), Math.floor(27 + 9.2 * y), 8, 8, p.face[v], 1.6))
-          .join(''),
-        y * 24,
-        'rise',
-      ),
+      [...row]
+        .map((v, x) => box(Math.floor(46 + 9.2 * x), Math.floor(27 + 9.2 * y), 8, 8, p.face[v], 1.6))
+        .join(''),
     )
     .join('')
   const letters = [...cfg.shortName].map((l) => glyphs[l])
@@ -383,7 +379,7 @@ for (const [theme, p] of Object.entries(themes)) {
       else lines[lines.length - 1] = line
     }
     if (lines.length > 3) throw Error('Description too long for ' + repo)
-    const languageColor = { Python: '#418dcc', JavaScript: '#f1e05a', HCL: '#9664eb' }[language]
+    const languageColor = { Python: '#418dcc', JavaScript: '#f1e05a', TypeScript: '#3178c6', HCL: '#9664eb' }[language]
     let x = 76 + language.length * 11
     const pills = tags
       .map((tag, k) => {

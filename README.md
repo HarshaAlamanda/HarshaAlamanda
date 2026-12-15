@@ -31,7 +31,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/HarshaAlamanda/aurora-airways-booking"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img src="profile/cards/project-3-light.svg" width="49%" alt="Aurora Airways | Simulates a flight booking, from route search to seat selection for a group. JavaScript, Node.js, Express"></picture></a>
+  <a href="https://github.com/HarshaAlamanda/oauth-setup-guides"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img src="profile/cards/project-3-light.svg" width="49%" alt="OAuth Setup Guides | Walks developers through OAuth app setup and approval across 17 providers. TypeScript, Next.js, FastAPI, Gemini"></picture></a>
   <a href="https://github.com/HarshaAlamanda/terraform-s3-static-hosting"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><img src="profile/cards/project-4-light.svg" width="49%" alt="Terraform S3 Hosting | Provisions an S3 bucket with Terraform and deploys a static site through Jenkins. HCL, AWS S3, Terraform, Jenkins"></picture></a>
 </p>
 
@@ -57,7 +57,7 @@ Final-year B.E. student in Computer Science (AI) at Sathyabama Institute of Scie
 
 - [AI Voice Agent](https://github.com/HarshaAlamanda/ai_voice_agent) Uses Gemini to talk to callers and Python to validate and book appointments.
 
-- [Aurora Airways](https://github.com/HarshaAlamanda/aurora-airways-booking) Simulates a flight booking, from route search to seat selection for a group.
+- [OAuth Setup Guides](https://github.com/HarshaAlamanda/oauth-setup-guides) Walks developers through OAuth app setup and approval across 17 providers.
 
 - [Terraform S3 Hosting](https://github.com/HarshaAlamanda/terraform-s3-static-hosting) Provisions an S3 bucket with Terraform and deploys a static site through Jenkins.
 
