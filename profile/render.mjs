@@ -77,6 +77,47 @@ g.draw{animation-name:draw;transform-origin:top}g.spark{animation-name:spark}g.n
 @keyframes draw{0%,97%,100%{transform:scaleY(0)}12%,94%{transform:none}}
 @keyframes noise{0%,99%,100%{opacity:.75}12%,94%{opacity:0}}
 @keyframes spark{0%,97%,100%{opacity:0}3%,10%,17%,94%{opacity:1;filter:brightness(1)}13%{opacity:1;filter:brightness(1.6)}}`
+// GitHub displays SVGs as images. The timed highlights stay hidden with reduced motion.
+const motionCss = `
+g.glow,g.sheen{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  g.lift{animation-name:lift}
+  g.floatCard{animation-name:floatCard}
+  g.glow{animation-name:glow}
+  g.sheen{animation-name:sheen}
+  g.nudge{animation-name:nudge}
+  g.zoom{animation-name:zoom}
+  g.glint{animation-name:glint}
+}
+@keyframes lift{
+  0%,19%,33%,100%{transform:none}
+  26%{transform:translateY(-6px) scale(1.038)}
+}
+@keyframes floatCard{
+  0%,19%,35%,100%{transform:none}
+  26%,28%{transform:translateY(-4px) scale(1.009)}
+}
+@keyframes glow{
+  0%,19%,35%,100%{opacity:0}
+  26%,28%{opacity:1}
+}
+@keyframes sheen{
+  0%,19%{opacity:0;transform:translateX(0)}
+  23%,31%{opacity:1}
+  35%,100%{opacity:0;transform:translateX(var(--travel))}
+}
+@keyframes nudge{
+  0%,20%,34%,100%{transform:none}
+  27%{transform:translate(5px,-5px)}
+}
+@keyframes zoom{
+  0%,20%,34%,100%{transform:none}
+  27%{transform:scale(1.12)}
+}
+@keyframes glint{
+  0%,54%,62%,100%{filter:brightness(1)}
+  58%{filter:brightness(1.55)}
+}`
 const fonts = new Map()
 const rows = []
 for (const [theme, p] of Object.entries(themes)) {
@@ -89,7 +130,17 @@ for (const [theme, p] of Object.entries(themes)) {
     box(x, 30, 12, 12, accent, 2) +
     label(x + 23, 43, str, 21) +
     label(x + 38 + str.length * 13, 43, cmd, 17, muted)
-  async function card(id, w, h, body, alt, link) {
+  function highlight(x, y, w, h, radius, delay) {
+    const edge = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${radius}"`
+    return anim(
+      `${edge} fill="${ink[1]}" fill-opacity=".10" stroke="${accent}" stroke-width="2.5"/>` +
+      `${edge} fill="none" stroke="${accent}" stroke-width="7" stroke-opacity=".15"/>`,
+      delay, 'glow',
+    )
+  }
+  async function card(id, w, h, body, alt, link, delay = 0) {
+    const motion = link || id === 'stack' || id.startsWith('github-avatar-')
+    if (motion) id += '-motion'
     if (dark) rows.push({ id, w, alt, link })
     if (body === null) return
     const chars = [
@@ -99,15 +150,33 @@ for (const [theme, p] of Object.entries(themes)) {
       .join('')
     if (!fonts.has(chars))
       fonts.set(chars, (await subsetFont(font, chars, { targetFormat: 'woff2' })).toString('base64'))
-    const style = `@font-face{font-family:JB;src:url(data:font/woff2;base64,${fonts.get(chars)}) format("woff2");font-weight:600}${css}`
+    const style = `@font-face{font-family:JB;src:url(data:font/woff2;base64,${fonts.get(chars)}) format("woff2");font-weight:600}${css}${motion ? motionCss : ''}`
+    // Move the panel and its contents together while the link target stays fixed.
+    let panelMarkup = box(1, 1, w - 2, h - 2, 'url(#panel)', 18, border) + body
+    if (link) {
+      const band = `<g class="sheen" style="animation-delay:${delay}ms;--travel:${w * 1.68}px">` +
+        `<g transform="skewX(-16)">` + box(-w * 0.5, 0, w * 0.46, h, 'url(#shine)', 0) + '</g></g>'
+      panelMarkup = anim(
+        box(6, 8, w - 12, h - 10, 'url(#panel)', 16, border) +
+        highlight(7, 9, w - 14, h - 12, 15, delay) +
+        `<g clip-path="url(#inside)">${band}</g>` + body,
+        delay, 'floatCard',
+      )
+    }
     const defs = [
+      link ? `<clipPath id="inside">${box(6, 8, w - 12, h - 10, 'white', 16)}</clipPath>
+        <linearGradient id="shine" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop stop-color="${accent}" stop-opacity="0"/>
+          <stop offset=".5" stop-color="${accent}" stop-opacity=".15"/>
+          <stop offset="1" stop-color="${accent}" stop-opacity="0"/>
+        </linearGradient>` : '',
       gradient('panel', panel, 'x1="0%" y1="0%" x2="100%" y2="75%"'),
       body.includes('url(#name)') ?
         gradient('name', ink, 'gradientUnits="userSpaceOnUse" x1="505" y1="222" x2="1160" y2="56"') : '',
       body.includes('url(#progress)') ?
         gradient('progress', ink, 'gradientUnits="userSpaceOnUse" x1="363" y1="0" x2="948" y2="0"') : '',
     ].join('')
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img"><title>${esc(alt)}</title><defs>${defs}</defs><style>${style}</style>${box(1, 1, w - 2, h - 2, 'url(#panel)', 18, border)}${body}</svg>\n`
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img"><title>${esc(alt)}</title><defs>${defs}</defs><style>${style}</style>${panelMarkup}</svg>\n`
     await writeFile(path(`${cardDir}/${id}-${theme}.svg`), svg)
   }
   const glyphs = {
@@ -141,7 +210,7 @@ for (const [theme, p] of Object.entries(themes)) {
       if (i >= 0 && i % 6 < 5 && letters[Math.floor(i / 6)]?.[y - 2] & (16 >> i % 6))
         column += square('url(#name)')
     }
-    if (column) name += anim(column, 300 + x * 32, 'spark')
+    if (column) name += anim(anim(column, x * 40, 'glint'), 300 + x * 32, 'spark')
   }
   await card(
     'github-avatar-' + createHash('sha256').update(JSON.stringify(portrait)).digest('hex').slice(0, 10),
@@ -211,13 +280,12 @@ for (const [theme, p] of Object.entries(themes)) {
         .map(([name, key], i) => {
           const x = 58 + (i % 8) * 147,
             y = 74 + Math.floor(i / 8) * 145
-          return anim(
-            box(x, y, 135, 133, tile, 14, border) +
-              icon(key, x + 44, y + 25, 47) +
-              label(x + 67, y + 109, name, name.length > 10 ? 16 : 18, fg, 'middle'),
-            i * 90,
-            'flip',
-          )
+          const delay = i * 425
+          const content = box(x, y, 135, 133, tile, 14, border) +
+            highlight(x, y, 135, 133, 14, delay) +
+            icon(key, x + 44, y + 25, 47) +
+            label(x + 67, y + 109, name, name.length > 10 ? 16 : 18, fg, 'middle')
+          return anim(anim(content, delay, 'lift'), i * 90, 'flip')
         })
         .join(''),
     'Tech stack | ' + cfg.stack.map((t) => t[0]).join(', '),
@@ -392,7 +460,8 @@ for (const [theme, p] of Object.entries(themes)) {
     'Year of contributions with current and longest daily streaks',
   )
   await card('projects', 1280, 72, title('projects', 'git remote -v'), 'Featured projects')
-  for (const project of cfg.projects) {
+  for (const [i, project] of cfg.projects.entries()) {
+    const delay = i * 2080
     const { name, repo, description, language, tags } = project
     const lines = ['']
     for (const word of description.split(' ')) {
@@ -420,25 +489,28 @@ for (const [theme, p] of Object.entries(themes)) {
       245,
       box(32, 36, 14, 14, accent, 3) +
         label(61, 53, name, 27) +
-        arrow +
+        anim(arrow, delay, 'nudge') +
         lines.map((s, j) => label(32, 97 + j * 29, s, 21)).join('') +
         dot(40, 199, 8, languageColor) +
         label(58, 206, language, 18) +
         pills,
       name + ' | ' + description + ' ' + [language, ...tags].join(', '),
       'https://github.com/' + cfg.username + '/' + repo,
+      delay,
     )
   }
   for (const [i, [name, url]] of cfg.links.entries()) {
     const x = (294 - (name.length * 13.2 + 51)) / 2
+    const delay = 1050 + i * 1850
     const logo = icon(['Instagram', 'Github', 'Linkedin', 'Email'][i], x, 29, 35, fg)
     await card(
       'link-' + name.toLowerCase(),
       294,
       94,
-      anim(logo + label(x + 51, 55, name, 22), i * 140, 'flip'),
+      anim(logo, delay, 'zoom') + label(x + 51, 55, name, 22),
       name + ' | ' + url.replace('mailto:', ''),
       url,
+      delay,
     )
   }
   await card(
