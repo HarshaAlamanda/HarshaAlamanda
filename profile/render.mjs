@@ -14,26 +14,41 @@ const data = await json('data/github.json').catch((e) => {
 const font = await readFile(
   path('../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-600-normal.woff2'),
 )
-await mkdir(path('cards/'), { recursive: true })
+const cardDir = 'cards/navy'
+await mkdir(path(cardDir), { recursive: true })
 const themes = {
   dark: {
-    bg: '#140A0B',
-    border: '#2E1A1C',
-    fg: '#FBF3EC',
-    muted: '#B69D99',
-    tile: '#1E1012',
-    q: ['#24100F', '#5A0D12', '#9A1218', '#E1141A', '#FF5A5E'],
-    face: ['#24100F', '#500c11', '#700e14', '#950f16', '#ba1119', '#e1141a', '#ff454a', '#ff8382'],
+    bg: '#091833',
+    panel: ['#061022', '#0B2045', '#081832'],
+    border: '#1C3B69',
+    fg: '#F0F7FF',
+    muted: '#A3BDDE',
+    tile: '#0B1A34',
+    accent: '#69B7FF',
+    ink: ['#2563EB', '#3696FF', '#75CCFF'],
+    q: ['#122B50', '#12448D', '#185DCB', '#2D88FF', '#80D0FF'],
+    face: ['#122B50', '#163E79', '#134EA5', '#175CCD', '#2079ED', '#3199FF', '#69BFFF', '#B2E5FF'],
   },
   light: {
-    bg: '#FBF3EC',
-    border: '#EAD3CC',
-    fg: '#1E0B0C',
-    muted: '#7A5E5A',
-    tile: '#F7E9E3',
-    q: ['#F1E2DD', '#F7C6BF', '#F08A80', '#E1141A', '#9A0B10'],
-    face: ['#F1E2DD', '#78090e', '#9A0B10', '#bd1016', '#e1141a', '#f5665d', '#fa9689', '#ffc1b3'],
+    bg: '#F4F9FF',
+    panel: ['#F8FBFF', '#E4EFFF', '#F2F8FF'],
+    border: '#BBD3F3',
+    fg: '#081D40',
+    muted: '#445F82',
+    tile: '#F6FAFF',
+    accent: '#104FB4',
+    ink: ['#071C4D', '#0B409F', '#146CE2'],
+    q: ['#D6E5F9', '#94C5FF', '#448EF2', '#134EBA', '#071F56'],
+    face: ['#D6E5F9', '#061C4A', '#0B327A', '#104CB2', '#1465D9', '#3D8BEE', '#78B6FF', '#AFD7FF'],
   },
+}
+
+// Share one gradient across the entire grid so adjacent pixels continue the same ramp.
+function gradient(id, colors, coords) {
+  const stops = colors.map((color, i) =>
+    `<stop offset="${i / (colors.length - 1)}" stop-color="${color}"/>`
+  ).join('')
+  return `<linearGradient id="${id}" ${coords}>${stops}</linearGradient>`
 }
 const esc = (s) =>
   String(s)
@@ -66,12 +81,12 @@ const fonts = new Map()
 const rows = []
 for (const [theme, p] of Object.entries(themes)) {
   const { bg, border, fg, muted, tile, q } = p
-  const dark = theme === 'dark',
-    red = dark ? '#ff4248' : '#cb1016'
+  const dark = theme === 'dark'
+  const { accent, ink, panel } = p
   const label = (x, y, str, size = 20, color = fg, align = 'start') =>
     `<text x="${x}" y="${y}" fill="${color}" text-anchor="${align}" style="font-size:${size}px">${esc(str)}</text>`
   const title = (str, cmd = '', x = 40) =>
-    box(x, 30, 12, 12, red, 2) +
+    box(x, 30, 12, 12, accent, 2) +
     label(x + 23, 43, str, 21) +
     label(x + 38 + str.length * 13, 43, cmd, 17, muted)
   async function card(id, w, h, body, alt, link) {
@@ -85,8 +100,15 @@ for (const [theme, p] of Object.entries(themes)) {
     if (!fonts.has(chars))
       fonts.set(chars, (await subsetFont(font, chars, { targetFormat: 'woff2' })).toString('base64'))
     const style = `@font-face{font-family:JB;src:url(data:font/woff2;base64,${fonts.get(chars)}) format("woff2");font-weight:600}${css}`
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img"><title>${esc(alt)}</title><style>${style}</style>${box(1, 1, w - 2, h - 2, bg, 18, border)}${body}</svg>\n`
-    await writeFile(path(`cards/${id}-${theme}.svg`), svg)
+    const defs = [
+      gradient('panel', panel, 'x1="0%" y1="0%" x2="100%" y2="75%"'),
+      body.includes('url(#name)') ?
+        gradient('name', ink, 'gradientUnits="userSpaceOnUse" x1="505" y1="222" x2="1160" y2="56"') : '',
+      body.includes('url(#progress)') ?
+        gradient('progress', ink, 'gradientUnits="userSpaceOnUse" x1="363" y1="0" x2="948" y2="0"') : '',
+    ].join('')
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img"><title>${esc(alt)}</title><defs>${defs}</defs><style>${style}</style>${box(1, 1, w - 2, h - 2, 'url(#panel)', 18, border)}${body}</svg>\n`
+    await writeFile(path(`${cardDir}/${id}-${theme}.svg`), svg)
   }
   const glyphs = {
     H: [17, 17, 17, 31, 17, 17, 17],
@@ -117,7 +139,7 @@ for (const [theme, p] of Object.entries(themes)) {
       if (seed < 19) noise += square(q[1 + (seed % 3)])
       const i = x - 2
       if (i >= 0 && i % 6 < 5 && letters[Math.floor(i / 6)]?.[y - 2] & (16 >> i % 6))
-        column += square(q[3])
+        column += square('url(#name)')
     }
     if (column) name += anim(column, 300 + x * 32, 'spark')
   }
@@ -130,7 +152,7 @@ for (const [theme, p] of Object.entries(themes)) {
       anim(noise, 0, 'noise') +
       name +
       label(left, 310, cfg.role, 27) +
-      box(left, 341, 11, 11, red, 2) +
+      box(left, 341, 11, 11, accent, 2) +
       label(left + 22, 354, cfg.name, 21, muted),
     cfg.name + ' | ' + cfg.role,
   )
@@ -139,10 +161,10 @@ for (const [theme, p] of Object.entries(themes)) {
       const y = 100 + 48 * i,
         hash = createHash('sha1').update(message).digest('hex').slice(0, 7)
       return anim(
-        box(51, y - 14, 16, 16, red, 3) +
+        box(51, y - 14, 16, 16, accent, 3) +
           (i ? '' : box(54, y - 11, 10, 10, bg, 1)) +
           label(92, y, hash, 18, muted) +
-          (i ? '' : label(187, y, '(HEAD -> main)', 18, red)) +
+          (i ? '' : label(187, y, '(HEAD -> main)', 18, accent)) +
           label(i ? 187 : 352, y, message, 20) +
           label(1232, y, when, 17, muted, 'end'),
         i * 210,
@@ -154,7 +176,7 @@ for (const [theme, p] of Object.entries(themes)) {
     1280,
     145 + (cfg.about.length - 1) * 48,
     title('about', 'git log --graph') +
-      anim(box(58, 85, 3, (cfg.about.length - 1) * 48 + 10, red), 0, 'draw') +
+      anim(box(58, 85, 3, (cfg.about.length - 1) * 48 + 10, accent), 0, 'draw') +
       log,
     cfg.about.map(([date, msg]) => msg + ' (' + date + ')').join('. '),
   )
@@ -332,7 +354,7 @@ for (const [theme, p] of Object.entries(themes)) {
       cells += anim(box(x, y, step - 3, step - 3, q[d.level]), col * 20 + row * 24, 'pop')
       if (lit)
         sweep += anim(
-          box(x - 1, y - 1, step - 1, step - 1, red, 3, fg),
+          box(x - 1, y - 1, step - 1, step - 1, accent, 3, fg),
           1270 + (440 * (i - start)) / best,
           'spark',
         )
@@ -358,7 +380,7 @@ for (const [theme, p] of Object.entries(themes)) {
         17,
         muted,
       ) +
-      label(965, 226, 'Longest: ' + duration(best), 23, red) +
+      label(965, 226, 'Longest: ' + duration(best), 23, accent) +
       label(965, 253, best ? span(start, end) : 'this year', 17, muted)
     )
   }
@@ -391,12 +413,12 @@ for (const [theme, p] of Object.entries(themes)) {
         )
       })
       .join('')
-    const arrow = `<path d="M572 56l22-22m-18 0h18v18" stroke="${red}" stroke-width="3" fill="none"/>`
+    const arrow = `<path d="M572 56l22-22m-18 0h18v18" stroke="${accent}" stroke-width="3" fill="none"/>`
     await card(
       'project-' + repo,
       630,
       245,
-      box(32, 36, 14, 14, red, 3) +
+      box(32, 36, 14, 14, accent, 3) +
         label(61, 53, name, 27) +
         arrow +
         lines.map((s, j) => label(32, 97 + j * 29, s, 21)).join('') +
@@ -423,12 +445,12 @@ for (const [theme, p] of Object.entries(themes)) {
     'footer',
     1280,
     105,
-    label(40, 60, '$', 22, red) +
+    label(40, 60, '$', 22, accent) +
       label(68, 60, 'git push origin main', 21) +
       seq(
         31,
         (i) =>
-          box(363 + i * 19, 44, 15, 17, q[0]) + anim(box(363 + i * 19, 44, 15, 17, q[3]), i * 44, 'pop'),
+          box(363 + i * 19, 44, 15, 17, q[0]) + anim(box(363 + i * 19, 44, 15, 17, 'url(#progress)'), i * 44, 'pop'),
       ) +
       anim(label(1235, 60, 'Everything up-to-date', 20, fg, 'end'), 1460),
     'git push origin main | Everything up-to-date',
@@ -439,7 +461,7 @@ for (let i = 0; i < rows.length; ) {
   const { w } = rows[i]
   const count = w === 1280 ? 1 : w === 630 ? 2 : 4
   const cards = rows.slice(i, i + count).map(({ id, alt, link }) => {
-    const src = 'profile/cards/' + id
+    const src = `profile/${cardDir}/${id}`
     const pic = `<picture><source media="(prefers-color-scheme: dark)" srcset="${src}-dark.svg"><img src="${src}-light.svg" width="${count === 1 ? 100 : count === 2 ? 49 : 23}%" alt="${esc(alt)}"></picture>`
     return link ? `<a href="${esc(link)}">${pic}</a>` : pic
   })
