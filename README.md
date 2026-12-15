@@ -1,7 +1,7 @@
 <!-- Edit profile/config.json, then regenerate with npm run build. -->
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/navy/github-avatar-52e59ef1b4-dark.svg"><img src="profile/cards/navy/github-avatar-52e59ef1b4-light.svg" width="100%" alt="Harsha Vardhan Alamanda | AI and full-stack developer"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/navy/github-avatar-52e59ef1b4-motion-dark.svg"><img src="profile/cards/navy/github-avatar-52e59ef1b4-motion-light.svg" width="100%" alt="Harsha Vardhan Alamanda | AI and full-stack developer"></picture>
 </p>
 
 <p align="center">
@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/navy/stack-dark.svg"><img src="profile/cards/navy/stack-light.svg" width="100%" alt="Tech stack | Python, FastAPI, Gemini, scikit-learn, OpenCV, pandas, SQLite, Postman, JavaScript, React, Vite, Node.js, Express, Terraform, Jenkins, Git"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/navy/stack-motion-dark.svg"><img src="profile/cards/navy/stack-motion-light.svg" width="100%" alt="Tech stack | Python, FastAPI, Gemini, scikit-learn, OpenCV, pandas, SQLite, Postman, JavaScript, React, Vite, Node.js, Express, Terraform, Jenkins, Git"></picture>
 </p>
 
 <p align="center">
@@ -26,20 +26,20 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/HarshaAlamanda/MedGuard-X"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/navy/project-MedGuard-X-dark.svg"><img src="profile/cards/navy/project-MedGuard-X-light.svg" width="49%" alt="MedGuard-X | Scans medical documents with OCR and flags possible fraud and health risks. JavaScript, XGBoost, FastAPI, React"></picture></a>
-  <a href="https://github.com/HarshaAlamanda/ai_voice_agent"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/navy/project-ai_voice_agent-dark.svg"><img src="profile/cards/navy/project-ai_voice_agent-light.svg" width="49%" alt="AI Voice Agent | Uses Gemini to talk to callers and Python to validate and book appointments. Python, Gemini, FastAPI, SQLite"></picture></a>
+  <a href="https://github.com/HarshaAlamanda/MedGuard-X"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/navy/project-MedGuard-X-motion-dark.svg"><img src="profile/cards/navy/project-MedGuard-X-motion-light.svg" width="49%" alt="MedGuard-X | Scans medical documents with OCR and flags possible fraud and health risks. JavaScript, XGBoost, FastAPI, React"></picture></a>
+  <a href="https://github.com/HarshaAlamanda/ai_voice_agent"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/navy/project-ai_voice_agent-motion-dark.svg"><img src="profile/cards/navy/project-ai_voice_agent-motion-light.svg" width="49%" alt="AI Voice Agent | Uses Gemini to talk to callers and Python to validate and book appointments. Python, Gemini, FastAPI, SQLite"></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/HarshaAlamanda/oauth-setup-guides"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/navy/project-oauth-setup-guides-dark.svg"><img src="profile/cards/navy/project-oauth-setup-guides-light.svg" width="49%" alt="OAuth Setup Guides | Walks developers through OAuth app setup and approval across 17 providers. TypeScript, Next.js, FastAPI, Gemini"></picture></a>
-  <a href="https://github.com/HarshaAlamanda/terraform-s3-static-hosting"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/navy/project-terraform-s3-static-hosting-dark.svg"><img src="profile/cards/navy/project-terraform-s3-static-hosting-light.svg" width="49%" alt="Terraform S3 Hosting | Provisions an S3 bucket with Terraform and deploys a static site through Jenkins. HCL, AWS S3, Terraform, Jenkins"></picture></a>
+  <a href="https://github.com/HarshaAlamanda/oauth-setup-guides"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/navy/project-oauth-setup-guides-motion-dark.svg"><img src="profile/cards/navy/project-oauth-setup-guides-motion-light.svg" width="49%" alt="OAuth Setup Guides | Walks developers through OAuth app setup and approval across 17 providers. TypeScript, Next.js, FastAPI, Gemini"></picture></a>
+  <a href="https://github.com/HarshaAlamanda/terraform-s3-static-hosting"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/navy/project-terraform-s3-static-hosting-motion-dark.svg"><img src="profile/cards/navy/project-terraform-s3-static-hosting-motion-light.svg" width="49%" alt="Terraform S3 Hosting | Provisions an S3 bucket with Terraform and deploys a static site through Jenkins. HCL, AWS S3, Terraform, Jenkins"></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://www.instagram.com/alamanda095/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/navy/link-instagram-dark.svg"><img src="profile/cards/navy/link-instagram-light.svg" width="23%" alt="Instagram | https://www.instagram.com/alamanda095/"></picture></a>
-  <a href="https://github.com/HarshaAlamanda"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/navy/link-github-dark.svg"><img src="profile/cards/navy/link-github-light.svg" width="23%" alt="GitHub | https://github.com/HarshaAlamanda"></picture></a>
-  <a href="https://www.linkedin.com/in/harsha-vardhan-a-3a6390297"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/navy/link-linkedin-dark.svg"><img src="profile/cards/navy/link-linkedin-light.svg" width="23%" alt="LinkedIn | https://www.linkedin.com/in/harsha-vardhan-a-3a6390297"></picture></a>
-  <a href="mailto:aharsha1587@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/navy/link-email-dark.svg"><img src="profile/cards/navy/link-email-light.svg" width="23%" alt="Email | aharsha1587@gmail.com"></picture></a>
+  <a href="https://www.instagram.com/alamanda095/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/navy/link-instagram-motion-dark.svg"><img src="profile/cards/navy/link-instagram-motion-light.svg" width="23%" alt="Instagram | https://www.instagram.com/alamanda095/"></picture></a>
+  <a href="https://github.com/HarshaAlamanda"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/navy/link-github-motion-dark.svg"><img src="profile/cards/navy/link-github-motion-light.svg" width="23%" alt="GitHub | https://github.com/HarshaAlamanda"></picture></a>
+  <a href="https://www.linkedin.com/in/harsha-vardhan-a-3a6390297"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/navy/link-linkedin-motion-dark.svg"><img src="profile/cards/navy/link-linkedin-motion-light.svg" width="23%" alt="LinkedIn | https://www.linkedin.com/in/harsha-vardhan-a-3a6390297"></picture></a>
+  <a href="mailto:aharsha1587@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/navy/link-email-motion-dark.svg"><img src="profile/cards/navy/link-email-motion-light.svg" width="23%" alt="Email | aharsha1587@gmail.com"></picture></a>
 </p>
 
 <p align="center">
