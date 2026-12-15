@@ -1,7 +1,7 @@
 <!-- Edit profile/config.json, then regenerate with npm run build. -->
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="Harsha Vardhan Alamanda | AI and full-stack developer"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/github-avatar-52e59ef1b4-dark.svg"><img src="profile/cards/github-avatar-52e59ef1b4-light.svg" width="100%" alt="Harsha Vardhan Alamanda | AI and full-stack developer"></picture>
 </p>
 
 <p align="center">
@@ -26,13 +26,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/HarshaAlamanda/MedGuard-X"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img src="profile/cards/project-1-light.svg" width="49%" alt="MedGuard-X | Scans medical documents with OCR and flags possible fraud and health risks. JavaScript, XGBoost, FastAPI, React"></picture></a>
-  <a href="https://github.com/HarshaAlamanda/ai_voice_agent"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><img src="profile/cards/project-2-light.svg" width="49%" alt="AI Voice Agent | Uses Gemini to talk to callers and Python to validate and book appointments. Python, Gemini, FastAPI, SQLite"></picture></a>
+  <a href="https://github.com/HarshaAlamanda/MedGuard-X"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-MedGuard-X-dark.svg"><img src="profile/cards/project-MedGuard-X-light.svg" width="49%" alt="MedGuard-X | Scans medical documents with OCR and flags possible fraud and health risks. JavaScript, XGBoost, FastAPI, React"></picture></a>
+  <a href="https://github.com/HarshaAlamanda/ai_voice_agent"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-ai_voice_agent-dark.svg"><img src="profile/cards/project-ai_voice_agent-light.svg" width="49%" alt="AI Voice Agent | Uses Gemini to talk to callers and Python to validate and book appointments. Python, Gemini, FastAPI, SQLite"></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/HarshaAlamanda/oauth-setup-guides"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img src="profile/cards/project-3-light.svg" width="49%" alt="OAuth Setup Guides | Walks developers through OAuth app setup and approval across 17 providers. TypeScript, Next.js, FastAPI, Gemini"></picture></a>
-  <a href="https://github.com/HarshaAlamanda/terraform-s3-static-hosting"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><img src="profile/cards/project-4-light.svg" width="49%" alt="Terraform S3 Hosting | Provisions an S3 bucket with Terraform and deploys a static site through Jenkins. HCL, AWS S3, Terraform, Jenkins"></picture></a>
+  <a href="https://github.com/HarshaAlamanda/oauth-setup-guides"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-oauth-setup-guides-dark.svg"><img src="profile/cards/project-oauth-setup-guides-light.svg" width="49%" alt="OAuth Setup Guides | Walks developers through OAuth app setup and approval across 17 providers. TypeScript, Next.js, FastAPI, Gemini"></picture></a>
+  <a href="https://github.com/HarshaAlamanda/terraform-s3-static-hosting"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-terraform-s3-static-hosting-dark.svg"><img src="profile/cards/project-terraform-s3-static-hosting-light.svg" width="49%" alt="Terraform S3 Hosting | Provisions an S3 bucket with Terraform and deploys a static site through Jenkins. HCL, AWS S3, Terraform, Jenkins"></picture></a>
 </p>
 
 <p align="center">

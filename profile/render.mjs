@@ -122,7 +122,7 @@ for (const [theme, p] of Object.entries(themes)) {
     if (column) name += anim(column, 300 + x * 32, 'spark')
   }
   await card(
-    'header',
+    'github-avatar-' + createHash('sha256').update(JSON.stringify(portrait)).digest('hex').slice(0, 10),
     1280,
     420,
     pixels +
@@ -370,7 +370,7 @@ for (const [theme, p] of Object.entries(themes)) {
     'Year of contributions with current and longest daily streaks',
   )
   await card('projects', 1280, 72, title('projects', 'git remote -v'), 'Featured projects')
-  for (const [i, project] of cfg.projects.entries()) {
+  for (const project of cfg.projects) {
     const { name, repo, description, language, tags } = project
     const lines = ['']
     for (const word of description.split(' ')) {
@@ -393,7 +393,7 @@ for (const [theme, p] of Object.entries(themes)) {
       .join('')
     const arrow = `<path d="M572 56l22-22m-18 0h18v18" stroke="${red}" stroke-width="3" fill="none"/>`
     await card(
-      'project-' + (i + 1),
+      'project-' + repo,
       630,
       245,
       box(32, 36, 14, 14, red, 3) +
